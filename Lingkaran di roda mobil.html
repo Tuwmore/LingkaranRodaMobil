@@ -1,0 +1,880 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Lingkaran di roda mobil</title>
+<meta name="claude:search" content="Halaman web interaktif tugas remedial matematika kelas XII tentang penerapan konsep lingkaran pada roda mobil. Pengguna menggeser slider jari-jari ban, kecepatan putar (rpm), dan posisi titik P untuk melihat keliling, jarak tempuh, kecepatan, serta garis singgung lingkaran secara langsung. Berisi animasi roda menggelinding, lintasan sikloid, cipratan air searah garis singgung, penjelasan rumus, contoh soal, dan latihan.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: colourful workshop page — bright teal hero band, test bench (canvas + panel), colour-coded readouts, one colour per concept/soal card */
+:root {
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --ink: #17212b;
+  --muted: #55626f;
+  --line: #d9e0e8;
+  --accent: #f0590e;
+  --accent-soft: #ffe8db;
+  --teal: #0b8f86;   --teal-soft: #d8f5f1;
+  --violet: #6d47e0; --violet-soft: #ebe5ff;
+  --blue: #1c7ed6;   --blue-soft: #dcecfc;
+  --yellow: #f2a20c; --yellow-soft: #fff1d1;
+  --pink: #d6336c;   --pink-soft: #ffe0eb;
+  --green: #2f9e44;  --green-soft: #defae3;
+  --hero-a: #0b7a8c; --hero-b: #0e9f8a; --hero-ink: #ffffff; --hero-sub: #d9fbf6;
+  --water: #1c7ed6;
+  --trace: #2f9e44;
+  --sky-top: #8fd0f5; --sky-bot: #e3f4fc; --hill-far: #a9dcb3; --hill-near: #7cc58b; --cloud: #ffffff; --sun: #ffd43b;
+  --stage: #dfe5ea;
+  --road: #3b4148;
+  --road-ink: #d7dce1;
+  --tire: #22262a;
+  --tread: #3a3f44;
+  --rim: #c3cbd3;
+  --rim-dark: #7c8792;
+  --good: #2b8a3e;
+  --bad: #c92a2a;
+  --font-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-body: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10141b; --surface: #19202a; --ink: #e8ecf1; --muted: #a0abb7; --line: #2c3542;
+    --accent: #ff7d3f; --accent-soft: #3b2418;
+    --teal: #38d9c6; --teal-soft: #12302e;
+    --violet: #a48bff; --violet-soft: #251d45;
+    --blue: #5cb0f7; --blue-soft: #152a40;
+    --yellow: #ffc23d; --yellow-soft: #352a10;
+    --pink: #ff6b9d; --pink-soft: #3a1726;
+    --green: #69db7c; --green-soft: #14301b;
+    --hero-a: #08505d; --hero-b: #0a6b5f; --hero-ink: #ffffff; --hero-sub: #b8eee6;
+    --water: #5cb0f7; --trace: #69db7c;
+    --sky-top: #0f2340; --sky-bot: #24456b; --hill-far: #1d3b33; --hill-near: #24503f; --cloud: #3b5577; --sun: #f1e3a0;
+    --stage: #161c23; --road: #2b3138; --road-ink: #8d969f; --tire: #07090b; --tread: #22282e;
+    --rim: #a7b0b9; --rim-dark: #5d6873; --good: #69db7c; --bad: #ff6b6b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10141b; --surface: #19202a; --ink: #e8ecf1; --muted: #a0abb7; --line: #2c3542;
+  --accent: #ff7d3f; --accent-soft: #3b2418;
+  --teal: #38d9c6; --teal-soft: #12302e;
+  --violet: #a48bff; --violet-soft: #251d45;
+  --blue: #5cb0f7; --blue-soft: #152a40;
+  --yellow: #ffc23d; --yellow-soft: #352a10;
+  --pink: #ff6b9d; --pink-soft: #3a1726;
+  --green: #69db7c; --green-soft: #14301b;
+  --hero-a: #08505d; --hero-b: #0a6b5f; --hero-ink: #ffffff; --hero-sub: #b8eee6;
+  --water: #5cb0f7; --trace: #69db7c;
+  --sky-top: #0f2340; --sky-bot: #24456b; --hill-far: #1d3b33; --hill-near: #24503f; --cloud: #3b5577; --sun: #f1e3a0;
+  --stage: #161c23; --road: #2b3138; --road-ink: #8d969f; --tire: #07090b; --tread: #22282e;
+  --rim: #a7b0b9; --rim-dark: #5d6873; --good: #69db7c; --bad: #ff6b6b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.6;
+  margin: 0; padding-block: 0 48px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.6rem, 7vw, 4.4rem); font-weight: 700; letter-spacing: 0.005em; }
+h2 { font-size: 2.1rem; font-weight: 700; }
+h3 { font-size: 1.4rem; font-weight: 700; }
+p { margin: 0; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.mono, .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* ===== Hero band ===== */
+.hero {
+  background: linear-gradient(120deg, var(--hero-a), var(--hero-b));
+  color: var(--hero-ink);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 40px);
+  padding-bottom: 0;
+  position: relative; overflow: hidden;
+}
+.hero::after { /* checkered race strip */
+  content: ""; display: block; height: 14px; margin-top: 34px;
+  background: conic-gradient(var(--hero-ink) 25%, transparent 0 50%, var(--hero-ink) 0 75%, transparent 0) 0 0 / 14px 14px;
+  opacity: 0.85;
+}
+.hero .wrap { display: grid; gap: 14px; position: relative; }
+.hero .lede { max-width: 62ch; color: var(--hero-sub); font-size: 1.12rem; }
+.tag { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--hero-ink); background: rgba(255,255,255,0.16); border-radius: 999px; padding: 4px 12px; justify-self: start; }
+.hero h1 span { color: var(--yellow); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.chip { font: 600 0.85rem var(--font-body); padding: 5px 12px; border-radius: 999px; background: var(--surface); color: var(--ink); display: inline-flex; gap: 6px; align-items: center; }
+.chip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.hero-wheel { position: absolute; right: -40px; top: -30px; width: 260px; height: 260px; opacity: 0.18; pointer-events: none; }
+@media (max-width: 640px) { .hero-wheel { width: 170px; height: 170px; right: -50px; } }
+
+/* ===== Lab ===== */
+main.wrap { padding-top: 28px; }
+.lab { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 20px; align-items: start; }
+@media (max-width: 880px) { .lab { grid-template-columns: minmax(0, 1fr); } }
+.stage { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; min-width: 0; box-shadow: 0 10px 30px -18px rgba(11, 122, 140, 0.5); }
+.stage canvas { display: block; width: 100%; touch-action: none; }
+.stage-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 14px; border-top: 1px solid var(--line); }
+.stage-bar .note { margin-left: auto; font-size: 0.8rem; color: var(--muted); font-family: var(--font-mono); }
+button { font: 600 0.95rem var(--font-body); border-radius: 8px; padding: 8px 14px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+button:hover { border-color: var(--muted); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.teal { background: var(--teal-soft); border-color: transparent; color: var(--teal); }
+button.violet { background: var(--violet-soft); border-color: transparent; color: var(--violet); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 16px; min-width: 0; }
+.field { display: grid; gap: 6px; padding: 12px; border-radius: 10px; background: var(--fbg, transparent); }
+.field.f-teal { --fbg: var(--teal-soft); --fc: var(--teal); }
+.field.f-orange { --fbg: var(--accent-soft); --fc: var(--accent); }
+.field.f-pink { --fbg: var(--pink-soft); --fc: var(--pink); }
+.field.f-violet { --fbg: var(--violet-soft); --fc: var(--violet); }
+.field-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.field label, .field .lbl { font-weight: 600; font-size: 0.95rem; }
+.field .val { font-family: var(--font-mono); font-size: 0.9rem; color: var(--fc, var(--accent)); font-weight: 600; font-variant-numeric: tabular-nums; }
+.field .hint { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+select { font: 500 0.95rem var(--font-body); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); width: 100%; }
+input[type=range] { width: 100%; accent-color: var(--fc, var(--accent)); }
+.checks { display: grid; gap: 8px; padding: 4px 12px 0; }
+.checks label { display: flex; gap: 10px; align-items: center; font-size: 0.92rem; cursor: pointer; }
+.checks input { accent-color: var(--accent); width: 17px; height: 17px; }
+.swatch { width: 14px; height: 4px; border-radius: 2px; flex: none; }
+
+.readouts { margin-top: 20px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 880px) { .readouts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ro { padding: 12px 14px; border-radius: 12px; background: var(--rbg); min-width: 0; }
+.ro .k { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rc); font-weight: 600; }
+.ro .v { font-family: var(--font-mono); font-size: 1.3rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
+.ro .v small { font-size: 0.75rem; color: var(--muted); font-weight: 500; margin-left: 3px; }
+.ro:nth-child(1) { --rbg: var(--teal-soft); --rc: var(--teal); }
+.ro:nth-child(2) { --rbg: var(--blue-soft); --rc: var(--blue); }
+.ro:nth-child(3) { --rbg: var(--accent-soft); --rc: var(--accent); }
+.ro:nth-child(4) { --rbg: var(--violet-soft); --rc: var(--violet); }
+.ro:nth-child(5) { --rbg: var(--yellow-soft); --rc: var(--yellow); }
+.ro:nth-child(6) { --rbg: var(--pink-soft); --rc: var(--pink); }
+
+.live { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+.live-box { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--lc); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+.live-box:nth-child(1) { --lc: var(--accent); }
+.live-box:nth-child(2) { --lc: var(--pink); }
+.live-box:nth-child(3) { --lc: var(--violet); }
+.live-box .eyebrow { margin-bottom: 6px; color: var(--lc); font-weight: 600; }
+.live-box .eq { font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.8; overflow-wrap: anywhere; }
+.live-box .eq b { color: var(--lc); font-weight: 600; }
+
+/* ===== Reading sections ===== */
+section.read { margin-top: 64px; display: grid; gap: 22px; }
+.sec-head { display: grid; gap: 6px; max-width: 70ch; }
+.sec-head p { color: var(--muted); }
+.sec-head .eyebrow { display: inline-block; justify-self: start; padding: 3px 10px; border-radius: 999px; background: var(--sc-soft); color: var(--sc); font-weight: 600; }
+#konsep { --sc: var(--teal); --sc-soft: var(--teal-soft); }
+#contoh { --sc: var(--accent); --sc-soft: var(--accent-soft); }
+#latihan { --sc: var(--violet); --sc-soft: var(--violet-soft); }
+.concepts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+.concept { background: var(--cbg); border-radius: 16px; padding: 22px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.concept:nth-child(1) { --cbg: var(--teal-soft); --cc: var(--teal); }
+.concept:nth-child(2) { --cbg: var(--accent-soft); --cc: var(--accent); }
+.concept:nth-child(3) { --cbg: var(--pink-soft); --cc: var(--pink); }
+.concept:nth-child(4) { --cbg: var(--violet-soft); --cc: var(--violet); }
+.concept h3 { color: var(--cc); display: flex; align-items: center; gap: 10px; }
+.concept h3 svg { flex: none; }
+.concept p { font-size: 1rem; }
+.formula { font-family: var(--font-mono); font-size: 1.05rem; background: var(--surface); border-left: 4px solid var(--cc); border-radius: 8px; padding: 10px 14px; overflow-x: auto; white-space: nowrap; }
+.formula .muted { color: var(--muted); font-size: 0.85rem; }
+.tire-code { display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--font-mono); }
+.tire-code span { background: var(--surface); border-radius: 6px; padding: 2px 8px; font-size: 0.9rem; }
+.tire-code span b { color: var(--cc); }
+
+.soal { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; display: grid; grid-template-columns: 72px minmax(0, 1fr); overflow: hidden; }
+.soal:nth-of-type(1) { --qc: var(--teal); --qs: var(--teal-soft); }
+.soal:nth-of-type(2) { --qc: var(--pink); --qs: var(--pink-soft); }
+.soal:nth-of-type(3) { --qc: var(--violet); --qs: var(--violet-soft); }
+.soal:nth-of-type(4) { --qc: var(--yellow); --qs: var(--yellow-soft); }
+.soal .no { background: var(--qc); color: #fff; font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; padding-top: 14px; gap: 2px; }
+.soal .no small { font: 600 0.62rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.9; }
+.soal .body { padding: 18px 20px; display: grid; gap: 12px; min-width: 0; }
+.soal .topic { font: 600 0.75rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--qc); }
+.soal .q { font-weight: 500; }
+.steps { display: grid; gap: 4px; font-family: var(--font-mono); font-size: 0.9rem; background: var(--qs); border-radius: 10px; padding: 12px 14px; overflow-x: auto; }
+.steps div { white-space: nowrap; }
+.steps .c { color: var(--muted); font-family: var(--font-body); white-space: normal; font-size: 0.95rem; }
+.answer { font-weight: 600; }
+.answer span { color: var(--qc); font-family: var(--font-mono); }
+@media (max-width: 520px) { .soal { grid-template-columns: minmax(0, 1fr); } .soal .no { flex-direction: row; justify-content: flex-start; padding: 6px 20px; font-size: 1.5rem; gap: 10px; align-items: baseline; } }
+.soal-list { display: grid; gap: 16px; }
+
+.practice { background: linear-gradient(135deg, var(--violet-soft), var(--blue-soft)); border-radius: 16px; padding: 22px; display: grid; gap: 14px; }
+.practice .q { font-size: 1.08rem; font-weight: 500; }
+.practice .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.practice input[type=text] { font: 600 1rem var(--font-mono); padding: 8px 12px; border-radius: 8px; border: 2px solid var(--violet); background: var(--surface); color: var(--ink); width: 160px; }
+.practice button.primary { background: var(--violet); border-color: var(--violet); }
+.score { margin-left: auto; font: 600 0.9rem var(--font-mono); color: var(--violet); background: var(--surface); padding: 6px 12px; border-radius: 999px; }
+.verdict { font-weight: 600; }
+.verdict.ok { color: var(--good); }
+.verdict.no { color: var(--bad); }
+.pembahasan { font-family: var(--font-mono); font-size: 0.9rem; color: var(--ink); background: var(--surface); border-radius: 10px; padding: 12px 14px; overflow-x: auto; white-space: nowrap; line-height: 1.8; }
+
+footer { margin-top: 56px; padding-top: 18px; border-top: 3px dotted var(--line); color: var(--muted); font-size: 0.9rem; display: grid; gap: 6px; max-width: 75ch; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<header class="hero">
+  <svg class="hero-wheel" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="8"/><circle cx="50" cy="50" r="28" fill="none" stroke="#fff" stroke-width="4"/><g stroke="#fff" stroke-width="5" stroke-linecap="round"><line x1="50" y1="50" x2="50" y2="24"/><line x1="50" y1="50" x2="74.7" y2="42"/><line x1="50" y1="50" x2="65.3" y2="71"/><line x1="50" y1="50" x2="34.7" y2="71"/><line x1="50" y1="50" x2="25.3" y2="42"/></g><circle cx="50" cy="50" r="6" fill="#fff"/></svg>
+  <div class="wrap">
+    <span class="tag">Tugas Remedial · Matematika Tingkat Lanjut · Kelas XII</span>
+    <h1>Lingkaran di <span>roda mobil</span></h1>
+    <p class="lede">Setiap kali roda berputar satu kali tanpa selip, mobil maju sejauh keliling ban. Jalan yang diinjak ban adalah garis singgung lingkaran roda. Geser slider di bawah dan lihat rumusnya bekerja.</p>
+    <div class="chips">
+      <span class="chip"><i style="background:var(--teal)"></i>Jari-jari dari kode ban</span>
+      <span class="chip"><i style="background:var(--accent)"></i>Keliling = jarak 1 putaran</span>
+      <span class="chip"><i style="background:var(--pink)"></i>rpm → km/jam</span>
+      <span class="chip"><i style="background:var(--violet)"></i>Garis singgung</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="lab">
+    <div class="stage">
+      <canvas id="cv" aria-label="Animasi roda mobil menggelinding di jalan"></canvas>
+      <div class="stage-bar">
+        <button id="btnPlay" class="primary">Jeda</button>
+        <button id="btnOne" class="teal">Putar 1 kali</button>
+        <button id="btnReset" class="violet">Ulang dari 0</button>
+        <span class="note">gerak diperlambat 30×</span>
+      </div>
+    </div>
+
+    <aside class="panel" aria-label="Pengaturan simulasi">
+      <div class="field f-teal">
+        <label for="preset">Ukuran ban</label>
+        <select id="preset"></select>
+        <span class="hint" id="presetHint"></span>
+      </div>
+      <div class="field f-orange">
+        <div class="field-head"><label for="rIn">Jari-jari ban (r)</label><span class="val" id="rVal"></span></div>
+        <input type="range" id="rIn" min="20" max="40" step="0.1" value="31.1">
+      </div>
+      <div class="field f-pink">
+        <div class="field-head"><label for="rpmIn">Putaran roda</label><span class="val" id="rpmVal"></span></div>
+        <input type="range" id="rpmIn" min="0" max="1200" step="10" value="600">
+        <span class="hint">rpm = putaran per menit</span>
+      </div>
+      <div class="field f-violet">
+        <div class="field-head"><label for="thIn">Posisi titik P (sudut θ)</label><span class="val" id="thVal"></span></div>
+        <input type="range" id="thIn" min="0" max="359" step="1" value="35">
+        <span class="hint">Atau seret titik P langsung di tepi ban. Coba θ = 270°: garis singgungnya jadi jalan.</span>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="chkTan" checked><span class="swatch" style="background:var(--accent)"></span>Garis singgung di P</label>
+        <label><input type="checkbox" id="chkDrop" checked><span class="swatch" style="background:var(--water)"></span>Cipratan air dari ban</label>
+        <label><input type="checkbox" id="chkTrace" checked><span class="swatch" style="background:var(--trace)"></span>Lintasan titik A (sikloid)</label>
+      </div>
+    </aside>
+  </div>
+
+  <div class="readouts" aria-live="off">
+    <div class="ro"><div class="k">Jari-jari r</div><div class="v" id="oR"></div></div>
+    <div class="ro"><div class="k">Diameter d</div><div class="v" id="oD"></div></div>
+    <div class="ro hl"><div class="k">Keliling K</div><div class="v" id="oK"></div></div>
+    <div class="ro"><div class="k">Putaran n</div><div class="v" id="oN"></div></div>
+    <div class="ro hl"><div class="k">Jarak s</div><div class="v" id="oS"></div></div>
+    <div class="ro"><div class="k">Kecepatan v</div><div class="v" id="oV"></div></div>
+  </div>
+
+  <div class="live">
+    <div class="live-box">
+      <div class="eyebrow">Keliling dan jarak saat ini</div>
+      <div class="eq" id="eqK"></div>
+    </div>
+    <div class="live-box">
+      <div class="eyebrow">Kecepatan mobil</div>
+      <div class="eq" id="eqV"></div>
+    </div>
+    <div class="live-box">
+      <div class="eyebrow">Garis singgung di titik P · pusat O(0, 0), satuan cm</div>
+      <div class="eq" id="eqT"></div>
+    </div>
+  </div>
+
+  <section class="read" id="konsep">
+    <div class="sec-head">
+      <span class="eyebrow">Bagian 1</span>
+      <h2>Penjelasan konsep</h2>
+      <p>Roda mobil dipandang sebagai lingkaran dengan pusat di as roda dan jari-jari sampai ke permukaan ban. Tiga konsep lingkaran bekerja sekaligus di animasi.</p>
+    </div>
+    <div class="concepts">
+      <article class="concept">
+        <h3><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="13" cy="13" r="11"/><circle cx="13" cy="13" r="6"/><line x1="13" y1="13" x2="24" y2="13"/></svg>Ukuran ban menentukan jari-jari</h3>
+        <p>Kode di dinding ban memberi tahu ukuran lingkarannya. Contoh <b>185/65 R15</b>:</p>
+        <div class="tire-code"><span><b>185</b> lebar ban (mm)</span><span><b>65</b> tinggi dinding = 65% lebar</span><span><b>R15</b> diameter velg 15 inci</span></div>
+        <div class="formula">d = velg + 2 × dinding<br><span class="muted">= 15 × 2,54 + 2 × (0,65 × 18,5) = 62,15 cm</span></div>
+        <p>Jadi r = d ÷ 2 ≈ 31,1 cm. Pilihan ukuran ban di panel dihitung dengan cara ini.</p>
+      </article>
+      <article class="concept">
+        <h3><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="13" cy="10" r="7"/><line x1="2" y1="22" x2="24" y2="22"/><path d="M6 22v-3M20 22v-3"/></svg>Keliling = jarak satu putaran</h3>
+        <p>Saat roda menggelinding tanpa selip, setiap titik di tepi ban menyentuh jalan tepat satu kali per putaran. Panjang jalan yang dilewati sama dengan panjang tepi ban, yaitu kelilingnya.</p>
+        <div class="formula">K = 2πr = πd<br>s = n × K</div>
+        <p>Di animasi, segitiga oranye di jalan menandai tiap kelipatan K. Titik A (cat oranye di ban) selalu menyentuh jalan tepat di tanda itu.</p>
+      </article>
+      <article class="concept">
+        <h3><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 18a10 10 0 0 1 20 0"/><line x1="13" y1="18" x2="19" y2="10"/></svg>Putaran per menit jadi kecepatan</h3>
+        <p>Jika roda berputar <i>rpm</i> kali per menit, mobil maju <i>rpm</i> × K setiap menit. Kalikan 60 untuk jarak per jam.</p>
+        <div class="formula">v = K × rpm × 60<br><span class="muted">K dalam km → v dalam km/jam</span></div>
+        <p>Inilah cara speedometer bekerja: sensor menghitung putaran roda, lalu mengalikannya dengan keliling ban bawaan pabrik.</p>
+      </article>
+      <article class="concept">
+        <h3><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="13" cy="11" r="8"/><line x1="1" y1="19" x2="25" y2="19"/><line x1="13" y1="11" x2="13" y2="19" stroke-dasharray="2 2"/></svg>Jalan adalah garis singgung</h3>
+        <p>Jalan menyentuh ban di satu titik dan tegak lurus jari-jari di titik itu. Itulah sifat garis singgung. Untuk lingkaran x² + y² = r² dan titik P(x₁, y₁) pada lingkaran:</p>
+        <div class="formula">x₁·x + y₁·y = r²</div>
+        <p>Air atau lumpur yang lepas dari ban terlempar searah garis singgung di titik lepasnya (dilihat dari mobil). Karena itu mobil butuh spakbor.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="read" id="contoh">
+    <div class="sec-head">
+      <span class="eyebrow">Bagian 2</span>
+      <h2>Contoh soal dan penyelesaian</h2>
+      <p>Semua soal memakai π = 3,14. Angka-angkanya bisa kamu cocokkan dengan simulasi di atas.</p>
+    </div>
+
+    <article class="soal">
+      <div class="no"><small>Soal</small>1</div>
+      <div class="body">
+        <span class="topic">Keliling dan jarak</span>
+        <p class="q">Sebuah mobil memakai ban berukuran 185/65 R15. Tentukan jari-jari ban, lalu hitung berapa kali roda berputar untuk menempuh jarak 1 km.</p>
+        <div class="steps">
+          <div class="c">Diameter velg dan tinggi dinding ban:</div>
+          <div>velg = 15 × 2,54 = 38,1 cm</div>
+          <div>dinding = 65% × 185 mm = 120,25 mm = 12,025 cm</div>
+          <div>d = 38,1 + 2 × 12,025 = 62,15 cm  →  r = 31,075 cm</div>
+          <div class="c">Keliling ban:</div>
+          <div>K = 2 × 3,14 × 31,075 = 195,15 cm</div>
+          <div class="c">Jumlah putaran untuk 1 km = 100.000 cm:</div>
+          <div>n = s ÷ K = 100.000 ÷ 195,15 = 512,4</div>
+        </div>
+        <p class="answer">Jawab: r ≈ <span>31,1 cm</span>, roda berputar sekitar <span>512 kali</span> setiap 1 km.</p>
+      </div>
+    </article>
+
+    <article class="soal">
+      <div class="no"><small>Soal</small>2</div>
+      <div class="body">
+        <span class="topic">Kecepatan</span>
+        <p class="q">Roda mobil berjari-jari 30 cm berputar 800 kali per menit. Berapa kecepatan mobil dalam km/jam?</p>
+        <div class="steps">
+          <div>K = 2 × 3,14 × 30 = 188,4 cm = 1,884 m</div>
+          <div class="c">Jarak dalam 1 menit:</div>
+          <div>1,884 m × 800 = 1.507,2 m</div>
+          <div class="c">Jarak dalam 1 jam (60 menit):</div>
+          <div>1.507,2 m × 60 = 90.432 m = 90,432 km</div>
+        </div>
+        <p class="answer">Jawab: kecepatan mobil sekitar <span>90,4 km/jam</span>.</p>
+      </div>
+    </article>
+
+    <article class="soal">
+      <div class="no"><small>Soal</small>3</div>
+      <div class="body">
+        <span class="topic">Garis singgung</span>
+        <p class="q">Tepi sebuah roda digambarkan dengan lingkaran x² + y² = 900 (pusat di as roda, satuan cm). Setetes lumpur lepas dari ban di titik P(18, 24). Tentukan persamaan garis yang dilalui lumpur itu saat lepas (garis singgung di P).</p>
+        <div class="steps">
+          <div class="c">Cek P pada lingkaran:</div>
+          <div>18² + 24² = 324 + 576 = 900 ✓  (r = 30 cm)</div>
+          <div class="c">Rumus garis singgung x₁·x + y₁·y = r²:</div>
+          <div>18x + 24y = 900</div>
+          <div>3x + 4y = 150   (dibagi 6)</div>
+          <div class="c">Gradien garis singgung m = −3/4. Gradien jari-jari OP = 24/18 = 4/3. Hasil kalinya −1, jadi keduanya tegak lurus.</div>
+        </div>
+        <p class="answer">Jawab: lumpur terlempar sepanjang garis <span>3x + 4y = 150</span>.</p>
+      </div>
+    </article>
+
+    <article class="soal">
+      <div class="no"><small>Soal</small>4</div>
+      <div class="body">
+        <span class="topic">Perbandingan keliling</span>
+        <p class="q">Speedometer mobil diatur untuk ban 185/65 R15 (r = 31,075 cm). Pemilik mengganti ban menjadi 215/55 R17 (r = 33,415 cm). Saat speedometer menunjukkan 60 km/jam, berapa kecepatan mobil sebenarnya?</p>
+        <div class="steps">
+          <div class="c">Speedometer menghitung putaran roda. Putarannya sama, tetapi keliling ban baru lebih besar, sehingga kecepatan sebanding dengan jari-jari:</div>
+          <div>v_asli = 60 × (2π × 33,415) ÷ (2π × 31,075)</div>
+          <div>v_asli = 60 × 33,415 ÷ 31,075 = 60 × 1,0753 = 64,52</div>
+        </div>
+        <p class="answer">Jawab: kecepatan sebenarnya sekitar <span>64,5 km/jam</span>, sekitar 7,5% lebih cepat dari yang tertera.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="read" id="latihan">
+    <div class="sec-head">
+      <span class="eyebrow">Bagian 3</span>
+      <h2>Coba hitung sendiri</h2>
+      <p>Soal dibuat acak. Pakai π = 3,14 dan ketik jawabanmu (boleh pakai koma). Selisih sampai 1% dianggap benar.</p>
+    </div>
+    <div class="practice">
+      <p id="pQ" class="q"></p>
+      <div class="row">
+        <input type="text" id="pIn" inputmode="decimal" autocomplete="off" aria-label="Jawaban">
+        <span id="pUnit" class="mono"></span>
+        <button id="pCheck" class="primary">Periksa</button>
+        <button id="pNew">Soal baru</button>
+        <span class="score" id="pScore">Skor 0 / 0</span>
+      </div>
+      <p id="pVerdict" class="verdict" aria-live="polite"></p>
+      <div id="pSol" class="pembahasan" hidden></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Asumsi: ban dianggap lingkaran sempurna dan menggelinding tanpa selip. Ban asli sedikit tertekan di bagian bawah karena beban mobil, sehingga jari-jari efektifnya sedikit lebih kecil.</p>
+    <p>Simulasi memakai π = 3,14159…; contoh soal memakai π = 3,14.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const TAU = Math.PI * 2;
+  const SLOW = 30;
+
+  const PRESETS = [
+    { code: "155/80 R13", w: 155, ar: 80, rim: 13, label: "Mobil kota kecil" },
+    { code: "185/65 R15", w: 185, ar: 65, rim: 15, label: "MPV keluarga" },
+    { code: "215/55 R17", w: 215, ar: 55, rim: 17, label: "Sedan" },
+    { code: "265/65 R17", w: 265, ar: 65, rim: 17, label: "SUV / double cabin" },
+  ];
+  function tireDims(p) {
+    const rimCm = p.rim * 2.54;
+    const side = (p.w * p.ar / 100) / 10;
+    return { r: (rimCm + 2 * side) / 2, rimR: rimCm / 2 };
+  }
+
+  const fmt = (x, d = 1) => x.toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  const S = {
+    r: 31.075, rimR: 19.05, rpm: 600, theta: 35,
+    playing: !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    rot: 0, dist: 0, oneTarget: null,
+    showTan: true, showDrop: true, showTrace: true,
+    drops: [], dropAcc: 0,
+  };
+
+  // ---------- Controls ----------
+  const sel = $("preset");
+  PRESETS.forEach((p, i) => {
+    const o = document.createElement("option");
+    o.value = i; o.textContent = p.code + " · " + p.label;
+    sel.appendChild(o);
+  });
+  const oc = document.createElement("option");
+  oc.value = "custom"; oc.textContent = "Atur sendiri (slider)";
+  sel.appendChild(oc);
+  sel.value = "1";
+
+  function resetCounters() { S.rot = 0; S.dist = 0; S.oneTarget = null; S.drops = []; }
+
+  function applyPreset() {
+    if (sel.value === "custom") { $("presetHint").textContent = "Geser slider jari-jari untuk ukuran bebas."; return; }
+    const p = PRESETS[+sel.value];
+    const d = tireDims(p);
+    S.r = d.r; S.rimR = d.rimR;
+    $("rIn").value = d.r.toFixed(1);
+    $("presetHint").textContent = "Velg " + p.rim + "″ = " + fmt(p.rim * 2.54, 2) + " cm, dinding " + fmt(p.w * p.ar / 1000, 3) + " cm, d = " + fmt(2 * d.r, 2) + " cm";
+    resetCounters(); updateText();
+  }
+  sel.addEventListener("change", applyPreset);
+  $("rIn").addEventListener("input", (e) => {
+    S.r = +e.target.value; S.rimR = S.r * 0.62;
+    sel.value = "custom"; $("presetHint").textContent = "Geser slider jari-jari untuk ukuran bebas.";
+    resetCounters(); updateText();
+  });
+  $("rpmIn").addEventListener("input", (e) => { S.rpm = +e.target.value; updateText(); });
+  $("thIn").addEventListener("input", (e) => { S.theta = +e.target.value; updateText(); });
+  $("chkTan").addEventListener("change", (e) => { S.showTan = e.target.checked; });
+  $("chkDrop").addEventListener("change", (e) => { S.showDrop = e.target.checked; S.drops = []; });
+  $("chkTrace").addEventListener("change", (e) => { S.showTrace = e.target.checked; });
+
+  function setPlayLabel() { $("btnPlay").textContent = S.playing ? "Jeda" : "Jalankan"; }
+  $("btnPlay").addEventListener("click", () => { S.playing = !S.playing; S.oneTarget = null; setPlayLabel(); });
+  $("btnOne").addEventListener("click", () => {
+    S.oneTarget = (Math.floor(S.rot / TAU + 1e-6) + 1) * TAU;
+    S.playing = true; setPlayLabel();
+  });
+  $("btnReset").addEventListener("click", () => { resetCounters(); updateText(); });
+
+  // ---------- Readouts ----------
+  let lastN = null;
+  function updateText() {
+    const r = S.r, K = TAU * r, n = S.rot / TAU, s = S.dist;
+    const vKmh = (K / 100000) * S.rpm * 60;
+    $("rVal").textContent = fmt(r, 1) + " cm";
+    $("rpmVal").textContent = S.rpm + " rpm";
+    $("thVal").textContent = S.theta + "°";
+    $("oR").innerHTML = fmt(r, 1) + "<small>cm</small>";
+    $("oD").innerHTML = fmt(2 * r, 1) + "<small>cm</small>";
+    $("oK").innerHTML = fmt(K, 1) + "<small>cm</small>";
+    $("oN").innerHTML = fmt(n, 2) + "<small>×</small>";
+    $("oS").innerHTML = fmt(s / 100, 2) + "<small>m</small>";
+    $("oV").innerHTML = fmt(vKmh, 1) + "<small>km/jam</small>";
+    $("eqK").innerHTML =
+      "K = 2 × π × r = 2 × 3,1416 × " + fmt(r, 2) + " = <b>" + fmt(K, 2) + " cm</b><br>" +
+      "s = n × K = " + fmt(n, 2) + " × " + fmt(K, 2) + " = <b>" + fmt(s, 1) + " cm</b>";
+    $("eqV").innerHTML =
+      "v = K × rpm × 60<br>= " + fmt(K / 100, 4) + " m × " + S.rpm + " × 60 = " + fmt(K / 100 * S.rpm * 60, 0) + " m/jam<br>= <b>" + fmt(vKmh, 1) + " km/jam</b>";
+    const th = S.theta * Math.PI / 180;
+    const x1 = r * Math.cos(th), y1 = r * Math.sin(th);
+    const r2 = r * r;
+    const sgn = (v) => (v < 0 ? "− " + fmt(-v, 2) : "+ " + fmt(v, 2));
+    let line = "P(" + fmt(x1, 2) + ", " + fmt(y1, 2) + ")<br>" +
+      "x₁·x + y₁·y = r²  →  <b>" + fmt(x1, 2) + "x " + sgn(y1) + "y = " + fmt(r2, 2) + "</b><br>";
+    if (Math.abs(y1) > 1e-6) line += "gradien m = −x₁/y₁ = " + fmt(-x1 / y1, 3);
+    else line += "garis tegak: x = " + fmt(x1, 2);
+    if (S.theta === 270) line += "  ·  ini garis jalan: y = −r";
+    $("eqT").innerHTML = line;
+  }
+
+  // ---------- Canvas ----------
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, DPR = 1;
+  function resize() {
+    DPR = window.devicePixelRatio || 1;
+    W = cv.parentElement.clientWidth;
+    H = Math.round(Math.max(300, Math.min(440, W * 0.58)));
+    cv.width = W * DPR; cv.height = H * DPR;
+    cv.style.height = H + "px";
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  new ResizeObserver(resize).observe(cv.parentElement);
+  resize();
+
+  function geom() {
+    const scale = (H * 0.34) / 40;
+    const groundY = H - 52;
+    const cx = W < 560 ? W * 0.5 : W * 0.42;
+    const R = S.r * scale;
+    return { scale, groundY, cx, cy: groundY - R, R };
+  }
+
+  // drag P along the rim
+  let dragging = false;
+  function ptr(e) { const b = cv.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; }
+  function pPos(g) { const th = S.theta * Math.PI / 180; return { x: g.cx + g.R * Math.cos(th), y: g.cy - g.R * Math.sin(th) }; }
+  cv.addEventListener("pointerdown", (e) => {
+    const g = geom(), p = ptr(e), P = pPos(g);
+    const dC = Math.hypot(p.x - g.cx, p.y - g.cy);
+    if (Math.hypot(p.x - P.x, p.y - P.y) < 26 || Math.abs(dC - g.R) < 18) {
+      dragging = true; cv.setPointerCapture(e.pointerId); moveP(e);
+    }
+  });
+  function moveP(e) {
+    const g = geom(), p = ptr(e);
+    let deg = Math.round(Math.atan2(-(p.y - g.cy), p.x - g.cx) * 180 / Math.PI);
+    if (deg < 0) deg += 360;
+    S.theta = deg % 360; $("thIn").value = S.theta; updateText();
+  }
+  cv.addEventListener("pointermove", (e) => {
+    if (dragging) moveP(e);
+    else {
+      const g = geom(), p = ptr(e), P = pPos(g);
+      cv.style.cursor = Math.hypot(p.x - P.x, p.y - P.y) < 26 ? "grab" : "default";
+    }
+  });
+  cv.addEventListener("pointerup", () => { dragging = false; });
+  cv.addEventListener("pointercancel", () => { dragging = false; });
+
+  function col(cs, n) { return cs.getPropertyValue(n).trim(); }
+
+  function draw() {
+    const cs = getComputedStyle(document.documentElement);
+    const C = {
+      stage: col(cs, "--stage"), road: col(cs, "--road"), roadInk: col(cs, "--road-ink"),
+      ink: col(cs, "--ink"), muted: col(cs, "--muted"), accent: col(cs, "--accent"),
+      water: col(cs, "--water"), trace: col(cs, "--trace"), tire: col(cs, "--tire"),
+      tread: col(cs, "--tread"), rim: col(cs, "--rim"), rimDark: col(cs, "--rim-dark"),
+      surface: col(cs, "--surface"), skyTop: col(cs, "--sky-top"), skyBot: col(cs, "--sky-bot"),
+      hillFar: col(cs, "--hill-far"), hillNear: col(cs, "--hill-near"), cloud: col(cs, "--cloud"), sun: col(cs, "--sun"),
+      pink: col(cs, "--pink"), violet: col(cs, "--violet"), yellow: col(cs, "--yellow"),
+    };
+    const g = geom();
+    const { scale, groundY, cx, cy, R } = g;
+    const K = TAU * S.r;
+
+    const sky = ctx.createLinearGradient(0, 0, 0, groundY);
+    sky.addColorStop(0, C.skyTop); sky.addColorStop(1, C.skyBot);
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, groundY);
+    // sun
+    ctx.fillStyle = C.sun;
+    ctx.beginPath(); ctx.arc(W - 70, 62, 26, 0, TAU); ctx.fill();
+    // clouds (slow parallax)
+    ctx.fillStyle = C.cloud; ctx.globalAlpha = 0.9;
+    for (let i = 0; i < 4; i++) {
+      const span = W + 260;
+      let x = ((i * 330 - S.dist * scale * 0.08) % span + span) % span - 130;
+      const y = 50 + (i % 2) * 42;
+      ctx.beginPath(); ctx.ellipse(x, y, 46, 15, 0, 0, TAU); ctx.ellipse(x + 26, y - 10, 28, 15, 0, 0, TAU); ctx.ellipse(x - 22, y - 6, 22, 12, 0, 0, TAU); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    // hills (two parallax layers)
+    const hill = (color, amp, base, freq, par) => {
+      ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(0, groundY);
+      for (let x = 0; x <= W + 10; x += 10) {
+        const w = (x + S.dist * scale * par) * freq;
+        ctx.lineTo(x, groundY - base - amp * (Math.sin(w) * 0.6 + Math.sin(w * 2.3 + 1) * 0.4));
+      }
+      ctx.lineTo(W, groundY); ctx.closePath(); ctx.fill();
+    };
+    hill(C.hillFar, 26, 70, 0.012, 0.15);
+    hill(C.hillNear, 16, 28, 0.02, 0.35);
+
+    // road
+    ctx.fillStyle = C.road; ctx.fillRect(0, groundY, W, H - groundY);
+    const worldToX = (wcm) => cx + (wcm - S.dist) * scale;
+    const leftW = S.dist - cx / scale, rightW = S.dist + (W - cx) / scale;
+    // lane dashes
+    ctx.strokeStyle = C.roadInk; ctx.globalAlpha = 0.35; ctx.lineWidth = 3;
+    for (let w = Math.floor(leftW / 80) * 80; w < rightW + 80; w += 80) {
+      const x = worldToX(w);
+      ctx.beginPath(); ctx.moveTo(x, groundY + 34); ctx.lineTo(x + 40 * scale, groundY + 34); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    // meter ticks
+    ctx.fillStyle = C.roadInk; ctx.font = "500 11px " + "JetBrains Mono, monospace";
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    for (let w = Math.floor(leftW / 25) * 25; w < rightW + 25; w += 25) {
+      if (w < 0) continue;
+      const x = worldToX(w);
+      const big = w % 100 === 0;
+      ctx.fillRect(x - 0.5, groundY, 1, big ? 10 : 5);
+      if (big) ctx.fillText((w / 100) + " m", x, groundY + 13);
+    }
+    // K markers
+    ctx.textBaseline = "bottom";
+    for (let k = Math.max(0, Math.floor(leftW / K)); k * K < rightW + K; k++) {
+      const x = worldToX(k * K);
+      ctx.fillStyle = [C.accent, C.pink, C.violet, C.yellow][k % 4];
+      ctx.beginPath(); ctx.moveTo(x, groundY); ctx.lineTo(x - 6, groundY - 9); ctx.lineTo(x + 6, groundY - 9); ctx.closePath(); ctx.fill();
+      ctx.font = "600 11px JetBrains Mono, monospace";
+      ctx.fillText(k === 0 ? "0" : (k === 1 ? "K" : k + "K"), x, groundY - 11);
+    }
+    // road edge
+    ctx.fillStyle = C.ink; ctx.fillRect(0, groundY - 1, W, 2);
+
+    // cycloid trace of point A
+    if (S.showTrace) {
+      ctx.strokeStyle = C.trace; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      const t0 = Math.max(0, S.rot - 4 * Math.PI);
+      const steps = 160;
+      for (let i = 0; i <= steps; i++) {
+        const t = t0 + (S.rot - t0) * i / steps;
+        const wx = S.r * (t - Math.sin(t)), wy = S.r * (1 - Math.cos(t));
+        const X = worldToX(wx), Y = groundY - wy * scale;
+        if (i === 0) ctx.moveTo(X, Y); else ctx.lineTo(X, Y);
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+
+    // wheel
+    const rot = S.rot;
+    const rimPx = S.rimR * scale;
+    ctx.fillStyle = C.tire;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
+    // tread blocks
+    ctx.fillStyle = C.tread;
+    const nTread = 40;
+    for (let i = 0; i < nTread; i++) {
+      const a = rot + i * TAU / nTread;
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(a);
+      ctx.fillRect(R - 7, -2.5, 6, 5);
+      ctx.restore();
+    }
+    // sidewall ring
+    ctx.strokeStyle = C.tread; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(cx, cy, (R + rimPx) / 2 + 2, 0, TAU); ctx.stroke();
+    // rim
+    ctx.fillStyle = C.rim;
+    ctx.beginPath(); ctx.arc(cx, cy, rimPx, 0, TAU); ctx.fill();
+    ctx.fillStyle = C.rimDark;
+    ctx.beginPath(); ctx.arc(cx, cy, rimPx * 0.86, 0, TAU); ctx.fill();
+    // spokes
+    ctx.fillStyle = C.rim;
+    for (let i = 0; i < 5; i++) {
+      const a = rot + i * TAU / 5;
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(a);
+      ctx.beginPath();
+      ctx.moveTo(rimPx * 0.2, -rimPx * 0.09);
+      ctx.lineTo(rimPx * 0.88, -rimPx * 0.17);
+      ctx.lineTo(rimPx * 0.88, rimPx * 0.17);
+      ctx.lineTo(rimPx * 0.2, rimPx * 0.09);
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+    ctx.beginPath(); ctx.arc(cx, cy, rimPx * 0.28, 0, TAU); ctx.fill();
+    ctx.fillStyle = C.rimDark;
+    for (let i = 0; i < 5; i++) {
+      const a = rot + (i + 0.5) * TAU / 5;
+      ctx.beginPath(); ctx.arc(cx + Math.cos(a) * rimPx * 0.18, cy + Math.sin(a) * rimPx * 0.18, 2.2, 0, TAU); ctx.fill();
+    }
+    // centre O
+    ctx.fillStyle = C.ink;
+    ctx.beginPath(); ctx.arc(cx, cy, 3.5, 0, TAU); ctx.fill();
+
+    // contact radius + right angle
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, groundY); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(cx + 9, groundY - 1); ctx.lineTo(cx + 9, groundY - 10); ctx.lineTo(cx, groundY - 10); ctx.stroke();
+    ctx.font = "600 12px JetBrains Mono, monospace"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillStyle = C.ink;
+    ctx.fillText("r", cx + 6, cy + R * 0.55);
+
+    // point A on tread (painted mark)
+    const aA = Math.PI / 2 + rot;
+    const Ax = cx + Math.cos(aA) * (R - 3), Ay = cy + Math.sin(aA) * (R - 3);
+    ctx.fillStyle = C.accent; ctx.strokeStyle = C.surface; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(Ax, Ay, 6, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = C.ink; ctx.textAlign = "center";
+    const lAx = cx + Math.cos(aA) * (R + 14), lAy = cy + Math.sin(aA) * (R + 14);
+    if (lAy < groundY - 4) ctx.fillText("A", lAx, lAy);
+
+    // tangent at P
+    const th = S.theta * Math.PI / 180;
+    const ux = Math.cos(th), uy = -Math.sin(th);   // screen radial unit
+    const Px = cx + ux * R, Py = cy + uy * R;
+    const tx = -uy, ty = ux;                      // screen tangent (clockwise rolling dir)
+    if (S.showTan) {
+      ctx.strokeStyle = C.accent; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(Px, Py); ctx.stroke(); ctx.setLineDash([]);
+      const L = Math.max(W, H);
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(Px - tx * L, Py - ty * L); ctx.lineTo(Px + tx * L, Py + ty * L); ctx.stroke();
+      // right-angle mark
+      const q = 11;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(Px - ux * q, Py - uy * q);
+      ctx.lineTo(Px - ux * q + tx * q, Py - uy * q + ty * q);
+      ctx.lineTo(Px + tx * q, Py + ty * q);
+      ctx.stroke();
+    }
+    // droplets
+    if (S.showDrop) {
+      ctx.fillStyle = C.water;
+      for (const d of S.drops) {
+        ctx.globalAlpha = Math.max(0, d.life);
+        ctx.beginPath(); ctx.arc(d.x, d.y, 3, 0, TAU); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    // P marker + label
+    ctx.fillStyle = C.accent; ctx.strokeStyle = C.surface; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(Px, Py, 7.5, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.font = "600 13px JetBrains Mono, monospace";
+    ctx.fillStyle = C.ink;
+    const lx = cx + ux * (R + 24), ly = cy + uy * (R + 24);
+    ctx.textAlign = ux > 0.3 ? "left" : (ux < -0.3 ? "right" : "center");
+    ctx.textBaseline = "middle";
+    ctx.fillText("P", lx, Math.min(ly, groundY - 10));
+    ctx.textAlign = "left";
+    ctx.fillText("O", cx + 8, cy - 10);
+
+    // legend chip
+    ctx.font = "500 12px JetBrains Mono, monospace"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+    ctx.fillStyle = C.surface; ctx.globalAlpha = 0.85;
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(10, 10, 220, 42, 8) : ctx.rect(10, 10, 220, 42); ctx.fill();
+    ctx.globalAlpha = 1; ctx.fillStyle = C.ink;
+    ctx.fillText("r = " + fmt(S.r, 1) + " cm   K = " + fmt(K, 1) + " cm", 18, 15);
+    ctx.fillStyle = C.violet;
+    ctx.fillText("n = " + fmt(S.rot / TAU, 2) + " putaran", 18, 33);
+  }
+
+  function step(dt) {
+    const g = geom();
+    if (S.playing) {
+      const rpmVis = S.oneTarget != null ? Math.max(S.rpm, 300) : S.rpm;
+      let d = rpmVis * TAU / 60 / SLOW * dt;
+      if (S.oneTarget != null && S.rot + d >= S.oneTarget) {
+        d = S.oneTarget - S.rot; S.playing = false; S.oneTarget = null; setPlayLabel();
+      }
+      S.rot += d; S.dist += d * S.r;
+      // spawn droplets at P along the tangent (car's frame)
+      if (S.showDrop && d > 0) {
+        const omega = d / Math.max(dt, 1e-6);
+        const sp = Math.max(60, omega * g.R);
+        S.dropAcc += dt * Math.min(40, 6 + S.rpm / 25);
+        const th = S.theta * Math.PI / 180;
+        const ux = Math.cos(th), uy = -Math.sin(th);
+        while (S.dropAcc >= 1) {
+          S.dropAcc -= 1;
+          const j = (Math.random() - 0.5) * 0.08;
+          const tx = -uy, ty = ux;
+          S.drops.push({ x: g.cx + ux * g.R, y: g.cy + uy * g.R, vx: (tx + j * ux) * sp, vy: (ty + j * uy) * sp, life: 1 });
+        }
+      }
+    }
+    for (const d of S.drops) { d.x += d.vx * dt; d.y += d.vy * dt; d.life -= dt * 0.8; }
+    S.drops = S.drops.filter((d) => d.life > 0 && d.y < g.groundY);
+    const nNow = (S.rot / TAU).toFixed(2);
+    if (nNow !== lastN) { lastN = nNow; updateText(); }
+  }
+
+  let last = performance.now();
+  function frame(t) {
+    const dt = Math.min(0.05, (t - last) / 1000); last = t;
+    step(dt); draw();
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- Practice ----------
+  let Q = null;
+  function newQ() {
+    const p = PRESETS[Math.floor(Math.random() * PRESETS.length)];
+    const r = Math.round(tireDims(p).r * 10) / 10;
+    const K = 2 * 3.14 * r;
+    if (Math.random() < 0.5) {
+      const n = 50 * (2 + Math.floor(Math.random() * 18));
+      const ans = n * K / 100;
+      Q = { ans, unit: "meter",
+        text: "Ban berjari-jari " + fmt(r, 1) + " cm berputar " + n + " kali tanpa selip. Berapa meter jarak yang ditempuh mobil?",
+        sol: "K = 2 × 3,14 × " + fmt(r, 1) + " = " + fmt(K, 3) + " cm<br>s = " + n + " × " + fmt(K, 3) + " = " + fmt(n * K, 1) + " cm = <b>" + fmt(ans, 2) + " m</b>" };
+    } else {
+      const rpm = 100 * (3 + Math.floor(Math.random() * 7));
+      const ans = K / 100000 * rpm * 60;
+      Q = { ans, unit: "km/jam",
+        text: "Roda mobil berjari-jari " + fmt(r, 1) + " cm berputar " + rpm + " kali per menit. Berapa kecepatan mobil dalam km/jam?",
+        sol: "K = 2 × 3,14 × " + fmt(r, 1) + " = " + fmt(K, 3) + " cm = " + fmt(K / 100, 5) + " m<br>v = " + fmt(K / 100, 5) + " × " + rpm + " × 60 = " + fmt(K / 100 * rpm * 60, 1) + " m/jam = <b>" + fmt(ans, 2) + " km/jam</b>" };
+    }
+    $("pQ").textContent = Q.text; $("pUnit").textContent = Q.unit;
+    $("pIn").value = ""; $("pVerdict").textContent = ""; $("pVerdict").className = "verdict";
+    $("pSol").hidden = true; answered = false;
+  }
+  let benar = 0, total = 0, answered = false;
+  function check() {
+    const raw = $("pIn").value.trim().replace(/\./g, "").replace(",", ".");
+    const v = parseFloat(raw.indexOf(".") === -1 && $("pIn").value.includes(".") ? $("pIn").value : raw);
+    const vd = $("pVerdict");
+    if (isNaN(v)) { vd.textContent = "Ketik jawaban berupa angka, misalnya 512,4."; vd.className = "verdict no"; return; }
+    const ok = Math.abs(v - Q.ans) / Q.ans <= 0.01;
+    if (!answered) { answered = true; total++; if (ok) benar++; $("pScore").textContent = "Skor " + benar + " / " + total; }
+    vd.textContent = ok ? "Benar. Hitunganmu tepat." : "Belum tepat. Lihat pembahasan di bawah, lalu coba soal baru.";
+    vd.className = "verdict " + (ok ? "ok" : "no");
+    $("pSol").innerHTML = Q.sol; $("pSol").hidden = false;
+  }
+  $("pCheck").addEventListener("click", check);
+  $("pIn").addEventListener("keydown", (e) => { if (e.key === "Enter") check(); });
+  $("pNew").addEventListener("click", newQ);
+
+  // ---------- Start ----------
+  applyPreset();
+  S.rot = 0.6; S.dist = 0.6 * S.r;   // show a bit of motion in the first frame
+  setPlayLabel(); updateText(); newQ();
+  requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>
